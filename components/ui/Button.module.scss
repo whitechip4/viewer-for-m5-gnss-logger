@@ -1,0 +1,91 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  @include button-base;
+
+  &.primary {
+    background-color: #2563eb;
+    color: white;
+
+    &:hover {
+      background-color: #1d4ed8;
+    }
+
+    @include dark-mode {
+      background-color: #3b82f6;
+
+      &:hover {
+        background-color: #2563eb;
+      }
+    }
+  }
+
+  &.secondary {
+    background-color: #4b5563;
+    color: white;
+
+    &:hover {
+      background-color: #374151;
+    }
+
+    @include dark-mode {
+      background-color: #6b7280;
+
+      &:hover {
+        background-color: #4b5563;
+      }
+    }
+  }
+
+  &.outline {
+    background-color: transparent;
+    border: 1px solid #d1d5db;
+    color: var(--text-primary);
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    @include dark-mode {
+      border-color: #4b5563;
+
+      &:hover {
+        background-color: #1f2937;
+      }
+    }
+  }
+
+  &.ghost {
+    background-color: transparent;
+    color: var(--text-primary);
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    @include dark-mode {
+      &:hover {
+        background-color: #1f2937;
+      }
+    }
+  }
+
+  &.sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: $font-sm;
+  }
+
+  &.md {
+    height: 2.5rem;
+    padding: 0 1rem;
+    font-size: $font-sm;
+  }
+
+  &.lg {
+    height: 3rem;
+    padding: 0 1.5rem;
+    font-size: $font-base;
+  }
+}

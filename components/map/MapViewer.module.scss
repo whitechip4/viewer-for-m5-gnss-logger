@@ -1,0 +1,47 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.mapContainer {
+  width: 100%;
+  flex: 1;
+  min-height: 400px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  position: relative;
+  z-index: $z-base;
+}
+
+// カスタムマーカー用のローカルクラス
+.customMarkerWrapper {
+  :global(.custom-marker) {
+    background: transparent;
+  }
+
+  :global(.custom-marker-pin) {
+    background-color: #ef4444;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  @include dark-mode {
+    :global(.custom-marker-pin) {
+      border-color: #1e293b;
+    }
+  }
+}
+
+// Leaflet ポップアップスタイルの調整
+.leafletPopupWrapper {
+  :global(.leaflet-popup-content) {
+    margin: $spacing-sm $spacing-md;
+    font-size: $font-sm;
+  }
+
+  :global(.leaflet-popup-content-wrapper) {
+    border-radius: $radius-lg;
+    padding: 0;
+  }
+}

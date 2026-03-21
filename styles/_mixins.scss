@@ -1,0 +1,115 @@
+@use 'variables' as *;
+
+// ダークモード対応
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+// レスポンシブブレークポイント
+@mixin breakpoint($name) {
+  $breakpoints: (
+    sm: 640px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px
+  );
+  $min: map-get($breakpoints, $name);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  }
+}
+
+// 最大幅ブレークポイント
+@mixin max-breakpoint($name) {
+  $breakpoints: (
+    sm: 640px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px
+  );
+  $max: map-get($breakpoints, $name);
+  @if $max {
+    @media (max-width: ($max - 1px)) {
+      @content;
+    }
+  }
+}
+
+// Flexbox センター
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flexbox 列方向センター
+@mixin flex-center-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flexbox スペースビトゥイーン
+@mixin flex-space-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// フォーカスリング
+@mixin focus-ring($color: #3b82f6, $width: 2px) {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 $width $color;
+  }
+}
+
+// カードスタイル
+@mixin card {
+  border-radius: $radius-lg;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+// ボタンベース
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-weight: 500;
+
+  &:focus-visible {
+    @include focus-ring(var(--primary));
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+// ホバー効果
+@mixin hover-lift {
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}
+
+// テキストトランケーション
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

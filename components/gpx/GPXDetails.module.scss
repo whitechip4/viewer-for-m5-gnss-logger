@@ -1,0 +1,175 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-lg;
+
+  .icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto $spacing-sm;
+    opacity: 0.5;
+  }
+
+  .text {
+    color: #6b7280;
+
+    @include dark-mode {
+      color: #9ca3af;
+    }
+  }
+}
+
+.loadingState {
+  padding: $spacing-lg;
+}
+
+.errorCard {
+  border-color: #fca5a5;
+
+  @include dark-mode {
+    border-color: #991b1b;
+  }
+
+  .errorText {
+    color: #dc2626;
+
+    @include dark-mode {
+      color: #f87171;
+    }
+  }
+}
+
+.detailsSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  font-size: $font-sm;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  color: #6b7280;
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}
+
+.value {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: $spacing-md 0;
+}
+
+.statisticsSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.statisticsTitle {
+  font-weight: 600;
+  color: #111827;
+
+  @include dark-mode {
+    color: #f3f4f6;
+  }
+}
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  font-size: $font-sm;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  .icon {
+    flex-shrink: 0;
+  }
+
+  .statContent {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .statLabel {
+    color: #6b7280;
+
+    @include dark-mode {
+      color: #9ca3af;
+    }
+  }
+
+  .statValue {
+    font-weight: 500;
+  }
+}
+
+.statCount {
+  font-size: $font-sm;
+  color: #6b7280;
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}
+
+.downloadButton {
+  width: 100%;
+}
+
+// カラーバリエーション（統計用）
+.iconBlue {
+  color: #2563eb;
+
+  @include dark-mode {
+    color: #60a5fa;
+  }
+}
+
+.iconGreen {
+  color: #16a34a;
+
+  @include dark-mode {
+    color: #4ade80;
+  }
+}
+
+.iconPurple {
+  color: #9333ea;
+
+  @include dark-mode {
+    color: #c084fc;
+  }
+}
+
+.iconOrange {
+  color: #ea580c;
+
+  @include dark-mode {
+    color: #fb923c;
+  }
+}

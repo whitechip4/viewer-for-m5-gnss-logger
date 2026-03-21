@@ -1,0 +1,157 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  @include flex-center;
+  background-color: #f9fafb;
+  padding: $spacing-md;
+
+  @include dark-mode {
+    background-color: #111827;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.headerSection {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.logoContainer {
+  @include flex-center;
+  width: 4rem;
+  height: 4rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: $radius-2xl;
+  margin-bottom: $spacing-md;
+}
+
+.title {
+  font-size: $font-3xl;
+  font-weight: 700;
+  color: #111827;
+
+  @include dark-mode {
+    color: #f3f4f6;
+  }
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-top: $spacing-sm;
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.errorAlert {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-sm;
+
+  @include dark-mode {
+    background-color: rgba(127, 29, 29, 0.2);
+    border-color: #991b1b;
+    color: #f87171;
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  display: block;
+  font-size: $font-sm;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: $spacing-sm;
+
+  @include dark-mode {
+    color: #d1d5db;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid #d1d5db;
+  border-radius: $radius-md;
+  background-color: white;
+  color: #111827;
+  outline: none;
+  transition: all 0.2s;
+
+  @include dark-mode {
+    border-color: #4b5563;
+    background-color: #1f2937;
+    color: #f3f4f6;
+  }
+
+  &:focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #3b82f6;
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+
+    @include dark-mode {
+      color: #6b7280;
+    }
+  }
+}
+
+.passwordInput {
+  padding-right: 3rem;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #374151;
+
+    @include dark-mode {
+      color: #e5e7eb;
+    }
+  }
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.submitButton {
+  width: 100%;
+}

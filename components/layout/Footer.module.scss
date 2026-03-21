@@ -1,0 +1,29 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background-color: #f9fafb;
+  border-top: 1px solid var(--border-color);
+  padding: $spacing-md 0;
+  margin-top: auto;
+
+  @include dark-mode {
+    background-color: #111827;
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  text-align: center;
+}
+
+.text {
+  font-size: $font-sm;
+  color: #6b7280;
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}

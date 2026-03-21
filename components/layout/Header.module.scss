@@ -1,0 +1,87 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $spacing-md;
+}
+
+.content {
+  @include flex-space-between;
+}
+
+.logoGroup {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.logoIcon {
+  background-color: #2563eb;
+  color: white;
+  padding: $spacing-sm;
+  border-radius: $radius-lg;
+}
+
+.logoContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: $font-xl;
+  font-weight: 700;
+  color: #111827;
+
+  @include dark-mode {
+    color: #f3f4f6;
+  }
+}
+
+.subtitle {
+  font-size: $font-sm;
+  color: #6b7280;
+
+  @include dark-mode {
+    color: #9ca3af;
+  }
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+
+  @include max-breakpoint(sm) {
+    gap: $spacing-md;
+  }
+}
+
+.userName {
+  font-size: $font-sm;
+  color: #4b5563;
+
+  @include dark-mode {
+    color: #d1d5db;
+  }
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  :global(.logoutText) {
+    display: none;
+
+    @include breakpoint(sm) {
+      display: inline;
+    }
+  }
+}

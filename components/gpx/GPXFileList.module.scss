@@ -1,0 +1,251 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.loadingContainer {
+  @include flex-center;
+  padding: $spacing-xl;
+}
+
+.errorCard {
+  border-color: #fca5a5;
+
+  @include dark-mode {
+    border-color: #991b1b;
+  }
+
+  :global(.card-content) {
+    padding: $spacing-lg;
+  }
+
+  .errorText {
+    color: #dc2626;
+
+    @include dark-mode {
+      color: #f87171;
+    }
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-lg;
+
+  :global(.icon) {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto $spacing-sm;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    color: #6b7280;
+
+    @include dark-mode {
+      color: #9ca3af;
+    }
+  }
+}
+
+// パンくずナビゲーション
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-sm;
+}
+
+.backButton {
+  @include flex-center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+
+  &.enabled {
+    color: #374151;
+    background-color: transparent;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    @include dark-mode {
+      color: #d1d5db;
+
+      &:hover {
+        background-color: #1f2937;
+      }
+    }
+  }
+
+  &.disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+
+    @include dark-mode {
+      color: #4b5563;
+    }
+  }
+}
+
+.breadcrumbList {
+  @include flex-center;
+  gap: $spacing-xs;
+}
+
+.breadcrumbItem {
+  @include flex-center;
+  gap: $spacing-sm;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-md;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+
+  &.current {
+    font-weight: 500;
+    color: #111827;
+
+    @include dark-mode {
+      color: #f3f4f6;
+    }
+  }
+
+  &.clickable {
+    color: #4b5563;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    @include dark-mode {
+      color: #9ca3af;
+
+      &:hover {
+        background-color: #1f2937;
+      }
+    }
+  }
+
+  .separator {
+    color: #9ca3af;
+
+    @include dark-mode {
+      color: #4b5563;
+    }
+  }
+}
+
+// アイテムリスト
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.itemButton {
+  width: 100%;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  background: none;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: #f9fafb;
+
+    @include dark-mode {
+      background-color: #1f2937;
+    }
+  }
+
+  &.selected {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+
+    @include dark-mode {
+      background-color: rgba(59, 130, 246, 0.2);
+      border-color: #60a5fa;
+    }
+  }
+}
+
+.itemContent {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  .icon {
+    flex-shrink: 0;
+
+    &.folder {
+      color: #2563eb;
+
+      @include dark-mode {
+        color: #60a5fa;
+      }
+    }
+
+    &.file {
+      margin-top: 0.125rem;
+      color: #2563eb;
+
+      @include dark-mode {
+        color: #60a5fa;
+      }
+    }
+  }
+
+  .itemInfo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fileName {
+    font-weight: 500;
+    color: #111827;
+    @include text-truncate;
+
+    @include dark-mode {
+      color: #f3f4f6;
+    }
+  }
+
+  .fileMeta {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-top: $spacing-xs;
+    font-size: $font-sm;
+    color: #6b7280;
+
+    @include dark-mode {
+      color: #9ca3af;
+    }
+
+    .metaItem {
+      @include flex-center;
+      gap: $spacing-xs;
+    }
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    color: #9ca3af;
+
+    @include dark-mode {
+      color: #4b5563;
+    }
+  }
+}

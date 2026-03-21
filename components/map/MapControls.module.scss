@@ -1,0 +1,15 @@
+@use '../../styles/variables' as *;
+
+.controls {
+  position: absolute;
+  top: $spacing-md;
+  right: $spacing-md;
+  z-index: $z-dropdown;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.button {
+  box-shadow: $shadow-md;
+}
