@@ -2,6 +2,8 @@
 
 A Next.js application that retrieves GPS log data (.gpx) stored in Cloudflare R2 cloud storage and visualizes selected files on OpenStreetMap. This project was created to visualize data from [M5GnssLogger](https://github.com/whitechip4/M5-GNSS-LOGGER).
 
+![Main Image](readme_img/main_image.png)
+
 ## Table of Contents
 
 - [Cloud GPS Log Viewer](#cloud-gps-log-viewer)

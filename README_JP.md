@@ -3,6 +3,8 @@
 Cloudflare R2クラウドストレージに保存されているGPSログデータ（.gpx）の一覧を取得し、選択したものをOpenStreetMapで可視化するNext.jsアプリケーションです。
 [M5GnssLogger](https://github.com/whitechip4/M5-GNSS-LOGGER)のデータを可視化する目的で作っています。
 
+![Main Image](readme_img/main_image.png)
+
 ## 目次
 
 - [Cloud GPS Log Viewer](#cloud-gps-log-viewer)
