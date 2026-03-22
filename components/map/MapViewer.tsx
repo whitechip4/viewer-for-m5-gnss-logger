@@ -136,6 +136,12 @@ export function MapViewer({
 
     tileLayer.addTo(map);
 
+    // Invalidate size to ensure map renders correctly
+    setTimeout(() => {
+      map.invalidateSize();
+      console.log('[MapViewer] Map size invalidated');
+    }, 100);
+
     mapInstanceRef.current = map;
     setIsMapReady(true);
     console.log('[MapViewer] Map initialized and ready');

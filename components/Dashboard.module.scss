@@ -14,10 +14,17 @@
 }
 
 .main {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   max-width: 1400px;
   margin: 0 auto;
+  width: 100%;
   padding: $spacing-lg $spacing-md;
+
+  @include max-breakpoint(lg) {
+    padding: $spacing-sm;
+  }
 }
 
 .grid {
@@ -25,9 +32,14 @@
   grid-template-columns: repeat(12, 1fr);
   gap: $spacing-lg;
   flex: 1;
+  min-height: 0;
+  align-items: stretch;
 
   @include max-breakpoint(lg) {
     grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: auto 400px auto;
+    align-items: start;
+    gap: $spacing-sm;
 
     :global(.lg-col-span-3),
     :global(.lg-col-span-6),
@@ -52,6 +64,11 @@
     @include breakpoint(xl) {
       grid-column: span 2;
     }
+
+    @include max-breakpoint(lg) {
+      max-height: 280px;
+      flex-shrink: 0;
+    }
   }
 
   &.map {
@@ -60,23 +77,47 @@
     @include breakpoint(xl) {
       grid-column: span 7;
     }
+
+    @include max-breakpoint(lg) {
+      min-height: 400px;
+      border-radius: $radius-md;
+    }
+
+    @include breakpoint(lg) {
+      min-height: 400px;
+    }
   }
 
   &.details {
     grid-column: span 3;
+
+    @include max-breakpoint(lg) {
+      max-height: 200px;
+      flex-shrink: 0;
+    }
   }
 }
 
 .panelHeader {
   padding: $spacing-md;
   border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+
+  @include max-breakpoint(lg) {
+    padding: $spacing-xs $spacing-sm;
+  }
 
   h2 {
     font-weight: 600;
     color: #111827;
+    font-size: $font-base;
 
     @include dark-mode {
       color: #f3f4f6;
+    }
+
+    @include max-breakpoint(lg) {
+      font-size: $font-sm;
     }
   }
 }
@@ -85,12 +126,17 @@
   flex: 1;
   overflow-y: auto;
   padding: $spacing-md;
+  min-height: 0;
 }
 
 .mapWrapper {
   flex: 1;
   position: relative;
   min-height: 0;
+
+  @include max-breakpoint(lg) {
+    min-height: 360px;
+  }
 }
 
 .loadingState {
@@ -113,11 +159,5 @@
   &.md {
     width: 3rem;
     height: 3rem;
-  }
-}
-
-.mapArea {
-  @include breakpoint(lg) {
-    min-height: 400px;
   }
 }
