@@ -152,14 +152,15 @@ export const authConfig: NextAuthConfig = {
         username: { label: 'Username', type: 'text' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         if (!credentials?.username || !credentials?.password) {
           return null;
         }
 
         const result = await verifyCredentials(
           credentials.username as string,
-          credentials.password as string
+          credentials.password as string,
+          request?.headers
         );
 
         if (result.success) {

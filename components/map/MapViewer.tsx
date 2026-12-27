@@ -11,6 +11,16 @@ import { useEffect, useState, useRef } from 'react';
 import type { GPXData, Coordinate } from '@/types';
 import styles from './MapViewer.module.scss';
 
+// GPX由来のテキストをポップアップHTMLに埋め込む前にエスケープ
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Leaflet types
 interface LeafletMap {
   map(element: HTMLElement, options: any): any;
@@ -183,7 +193,7 @@ export function MapViewer({
           }).addTo(map);
 
           polyline.bindPopup(
-            `<b>${track.name || `Track ${trackIndex + 1}`}</b><br>Segment ${
+            `<b>${escapeHtml(track.name || `Track ${trackIndex + 1}`)}</b><br>Segment ${
               segmentIndex + 1
             }<br>${segment.points.length} points`
           );
@@ -206,7 +216,7 @@ export function MapViewer({
         }).addTo(map);
 
         polyline.bindPopup(
-          `<b>${route.name || `Route ${routeIndex + 1}`}</b><br>${
+          `<b>${escapeHtml(route.name || `Route ${routeIndex + 1}`)}</b><br>${
             route.points.length
           } points`
         );
@@ -225,8 +235,8 @@ export function MapViewer({
       }).addTo(map);
 
       const popupContent = [
-        `<b>${waypoint.name || `Waypoint ${waypointIndex + 1}`}</b>`,
-        waypoint.description && `<p>${waypoint.description}</p>`,
+        `<b>${escapeHtml(waypoint.name || `Waypoint ${waypointIndex + 1}`)}</b>`,
+        waypoint.description && `<p>${escapeHtml(waypoint.description)}</p>`,
         waypoint.elevation && `<p>Elevation: ${waypoint.elevation.toFixed(0)}m</p>`,
       ]
         .filter(Boolean)

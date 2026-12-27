@@ -4,9 +4,13 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isValidGpxKey, requireLogin } from '@/lib/api-guard';
 import { getDownloadSignedUrl } from '@/lib/r2/utils';
 
 export async function GET(request: NextRequest) {
+  const denied = await requireLogin();
+  if (denied) return denied;
+
   try {
     const searchParams = request.nextUrl.searchParams;
     const key = searchParams.get('key');
@@ -16,6 +20,10 @@ export async function GET(request: NextRequest) {
         { error: 'Missing file key parameter' },
         { status: 400 }
       );
+    }
+
+    if (!isValidGpxKey(key)) {
+      return NextResponse.json({ error: 'Invalid file key' }, { status: 400 });
     }
 
     const signedUrl = await getDownloadSignedUrl(key);

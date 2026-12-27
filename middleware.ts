@@ -7,7 +7,7 @@ import { NextResponse } from 'next/server';
 
 export default auth((req) => {
   // 認証されているユーザーのみアクセスを許可
-  if (!req.auth) {
+  if (!req.auth?.user) {
     const loginUrl = new URL('/login', req.url);
     return NextResponse.redirect(loginUrl);
   }

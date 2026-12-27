@@ -4,9 +4,13 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireLogin } from '@/lib/api-guard';
 import { listR2Items } from '@/lib/r2/utils';
 
 export async function GET(request: NextRequest) {
+  const denied = await requireLogin();
+  if (denied) return denied;
+
   try {
     const searchParams = request.nextUrl.searchParams;
     const prefix = searchParams.get('prefix') || '';
